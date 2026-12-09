@@ -172,6 +172,13 @@ button:disabled{opacity:.6;cursor:wait}
 .themes li:last-child{border:0;margin:0;padding:0}
 .cols p{max-width:62ch}
 
+/* partner (LégTér) */
+.partner .cols{align-items:center}
+.partner-logo{display:block;justify-self:center;max-width:260px;width:100%}
+.partner-logo img{width:100%;height:auto}
+.partner .claim{font:700 1.25rem/1.4 var(--type);margin-bottom:1rem}
+@media (max-width:760px){.partner-logo{max-width:170px;justify-self:start}}
+
 /* kapcsolat */
 .contact-details{margin:0 0 1.5rem;font-size:1.05rem}
 .contact-details dt{font:700 .95rem var(--type);color:var(--mute);margin-top:1rem}
