@@ -1,2 +1,17 @@
 CLAUDE.md
 alapitvany-tudastar/
+
+# Helyi kutatási / munkafájlok (nem a honlap része, ne kerüljenek a nyilvános repóba)
+__pycache__/
+node_modules
+outputs/
+*_sample.html
+ddg_prokon.html
+rec1475.html
+firgraf_*
+*contacts*.json
+*.py
+build_szakkollegiumok.js
+
+# Munkamappa (helyi kutatási anyagok)
+_munka/
