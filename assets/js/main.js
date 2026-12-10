@@ -1,3 +1,16 @@
+const isEnglish = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+const uiText = isEnglish
+  ? {
+      sending: "Sending...",
+      success: "Thank you, your message has been received.",
+      error: "Your message could not be sent. Please try again, or email us at info@szabadsajtoalapitvany.hu.",
+    }
+  : {
+      sending: "Küldés folyamatban...",
+      success: "Köszönjük, az űrlap sikeresen elküldve.",
+      error: "A beküldés most nem sikerült. Kérjük, próbálja meg újra, vagy írjon emailt az info@szabadsajtoalapitvany.hu címre.",
+    };
+
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
 
@@ -132,7 +145,7 @@ ajaxForms.forEach((form) => {
     form.classList.add("is-submitting");
     if (submitButton) {
       submitButton.disabled = true;
-      submitButton.textContent = "Küldés folyamatban...";
+      submitButton.textContent = uiText.sending;
     }
 
     try {
@@ -149,9 +162,9 @@ ajaxForms.forEach((form) => {
       }
 
       form.reset();
-      setFormStatus(form, form.dataset.successMessage ?? "Köszönjük, az űrlap sikeresen elküldve.", "success");
+      setFormStatus(form, form.dataset.successMessage ?? uiText.success, "success");
     } catch {
-      setFormStatus(form, "A beküldés most nem sikerült. Kérjük, próbálja meg újra, vagy írjon emailt az info@szabadsajtoalapitvany.hu címre.", "error");
+      setFormStatus(form, uiText.error, "error");
     } finally {
       form.classList.remove("is-submitting");
       if (submitButton) {
@@ -159,5 +172,15 @@ ajaxForms.forEach((form) => {
         submitButton.textContent = originalButtonText;
       }
     }
+  });
+});
+
+// Almenük: mobilon a nyíllal nyithatók, asztali gépen egérrel / billentyűzettel
+document.querySelectorAll(".sub-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const item = button.closest(".nav-item");
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+    item?.classList.toggle("is-open", !isOpen);
   });
 });

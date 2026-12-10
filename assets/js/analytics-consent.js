@@ -77,11 +77,31 @@
   }
 
   function initializeConsentInterface() {
+    const en = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+    const t = en
+      ? {
+          settings: "Cookie settings",
+          title: "Statistics cookies",
+          text: "We measure visits to this website with Google Analytics, and only with your consent. Declining statistics cookies does not affect how you can use the site.",
+          link: "privacy-notice.html#cookies-and-analytics",
+          more: "More information",
+          accept: "Accept",
+          reject: "Decline",
+        }
+      : {
+          settings: "Cookie-beállítások",
+          title: "Statisztikai sütik",
+          text: "A weboldal látogatottságát Google Analytics segítségével, kizárólag az Ön hozzájárulása után mérjük. A statisztikai sütik elutasítása nem befolyásolja az oldal használatát.",
+          link: "adatvedelmi-tajekoztato.html#sutik-es-analytics",
+          more: "Részletes tájékoztató",
+          accept: "Elfogadom",
+          reject: "Elutasítom",
+        };
     const footerNav = document.querySelector(".site-footer nav");
     const settingsButton = document.createElement("button");
     settingsButton.type = "button";
     settingsButton.className = "cookie-settings-button";
-    settingsButton.textContent = "Cookie-beállítások";
+    settingsButton.textContent = t.settings;
     footerNav?.append(settingsButton);
 
     const banner = document.createElement("section");
@@ -92,12 +112,12 @@
     banner.innerHTML = `
       <div class="cookie-consent__content">
         <div>
-          <h2 id="cookie-consent-title" tabindex="-1">Statisztikai sütik</h2>
-          <p>A weboldal látogatottságát Google Analytics segítségével, kizárólag az Ön hozzájárulása után mérjük. A statisztikai sütik elutasítása nem befolyásolja az oldal használatát. <a href="adatvedelmi-tajekoztato.html#sutik-es-analytics">Részletes tájékoztató</a></p>
+          <h2 id="cookie-consent-title" tabindex="-1">${t.title}</h2>
+          <p>${t.text} <a href="${t.link}">${t.more}</a></p>
         </div>
         <div class="cookie-consent__actions">
-          <button class="button button-primary" type="button" data-cookie-accept>Elfogadom</button>
-          <button class="button button-secondary" type="button" data-cookie-reject>Elutasítom</button>
+          <button class="button button-primary" type="button" data-cookie-accept>${t.accept}</button>
+          <button class="button button-secondary" type="button" data-cookie-reject>${t.reject}</button>
         </div>
       </div>`;
     document.body.append(banner);

@@ -2,10 +2,14 @@
 <html lang="hu">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Az Alapítvány | Szabad Sajtó Alapítvány</title>
     <meta name="description" content="A Szabad Sajtó Alapítvány a szabad, sokszínű és hiteles nyilvánosság megerősítéséért dolgozik." />
+    <meta name="theme-color" content="#04091A" />
     <link rel="canonical" href="https://szabadsajtoalapitvany.hu/alapitvany.html" />
+    <link rel="alternate" hreflang="hu" href="https://szabadsajtoalapitvany.hu/alapitvany.html" />
+    <link rel="alternate" hreflang="en" href="https://szabadsajtoalapitvany.hu/en/foundation.html" />
+    <link rel="alternate" hreflang="x-default" href="https://szabadsajtoalapitvany.hu/alapitvany.html" />
     <link rel="icon" type="image/png" href="assets/images/favicon-64.png" />
     <link rel="apple-touch-icon" href="assets/images/favicon-180.png" />
     <meta property="og:title" content="Az Alapítvány | Szabad Sajtó Alapítvány" />
@@ -13,16 +17,22 @@
     <meta property="og:url" content="https://szabadsajtoalapitvany.hu/alapitvany.html" />
     <meta property="og:image" content="https://szabadsajtoalapitvany.hu/assets/images/photo-foundation-documents.jpg" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <script src="assets/js/analytics-consent.js" defer></script>
+    <link rel="preload" href="assets/fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261210" />
+    <script>document.documentElement.className="js"</script>
+    <script src="assets/js/analytics-consent.js?v=20261210" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Szabad Sajtó Alapítvány főoldal"><img src="assets/images/szasalogo.png" width="400" height="400" alt="Szabad Sajtó Alapítvány logó" /></a>
+      <a class="brand" href="index.html" aria-label="Szabad Sajtó Alapítvány főoldal"><img src="assets/images/szasaa-script-light-400.png" width="400" height="113" alt="SzaSaA – Szabad Sajtó Alapítvány" /></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><span class="sr-only">Menü</span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Fő navigáció"><a href="alapitvany.html">Az Alapítvány</a><a href="szabad-sajto-dij.html">Szabad Sajtó-díj</a><a href="palyazatok.html">Pályázatok</a><a href="index.html#kapcsolat">Kapcsolat</a></nav>
+      <nav id="site-nav" class="site-nav" aria-label="Fő navigáció"><div class="nav-item has-sub"><a href="alapitvany.html" aria-current="page">Az Alapítvány</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-alapitvany"><span class="sr-only">Az Alapítvány almenü</span></button><ul class="submenu" id="sub-alapitvany"><li><a href="alapitvany.html#bemutatkozas">Bemutatkozás</a></li><li><a href="alapitvany.html#celjaink">Céljaink</a></li><li><a href="alapitvany.html#kuratorium">Kuratórium</a></li><li><a href="alapitvany.html#biralo-bizottsag">Bíráló Bizottság</a></li><li><a href="alapitvany.html#legter">LégTér</a></li><li><a href="alapitvany.html#dokumentumok">Dokumentumok</a></li></ul></div><div class="nav-item has-sub"><a href="szabad-sajto-dij.html">Szabad Sajtó-díj</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-dij"><span class="sr-only">Szabad Sajtó-díj almenü</span></button><ul class="submenu" id="sub-dij"><li><a href="szabad-sajto-dij.html#a-dij-tortenete">A díj története</a></li><li><a href="szabad-sajto-dij.html#dij-2026-utan">2026 után</a></li><li><a href="szabad-sajto-dij.html#dijazottak">Díjazottak</a></li></ul></div><div class="nav-item has-sub"><a href="palyazatok.html">Pályázatok</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-palyazatok"><span class="sr-only">Pályázatok almenü</span></button><ul class="submenu" id="sub-palyazatok"><li><a href="palyazatok.html#aktualis-informaciok">Aktuális információk</a></li><li><a href="palyazat-mediareform-2026.html">Médiareform-pályázat 2026</a></li></ul></div><div class="nav-item"><a href="index.html#kapcsolat">Kapcsolat</a></div></nav>
+      <div class="lang-switch" role="group" aria-label="Nyelv / Language"><span aria-current="true">HU</span><a href="en/foundation.html" hreflang="en" lang="en">EN</a></div>
     </header>
+
 
     <main>
       <section class="subhero">
@@ -39,7 +49,7 @@
         </div>
       </section>
 
-      <section class="page-section">
+      <section id="bemutatkozas" class="page-section">
         <div class="container-narrow">
           <header class="section-header">
             <p class="eyebrow">Bemutatkozás</p>
@@ -52,7 +62,7 @@
         </div>
       </section>
 
-      <section class="page-section goals">
+      <section id="celjaink" class="page-section goals alt">
         <div class="container">
           <header class="section-header">
             <p class="eyebrow">Céljaink</p>
@@ -70,7 +80,7 @@
         </div>
       </section>
 
-      <section class="page-section">
+      <section id="kuratorium" class="page-section">
         <div class="container">
           <header class="section-header">
             <p class="eyebrow">Kuratórium</p>
@@ -89,7 +99,37 @@
       <div class="modal" id="member-2" role="dialog" aria-modal="true" aria-labelledby="member-2-title" hidden><div class="modal-panel" tabindex="-1"><button class="modal-close" type="button" aria-label="Bezárás" data-modal-close>×</button><p class="eyebrow">Kuratóriumi tag</p><h3 id="member-2-title">Agócs Ádám</h3><p class="muted">Agócs Ádám közéleti és politikai háttérmunkával, kommunikációval, kampányokkal, szervezeti folyamatokkal és adatvezérelt döntéstámogatással foglalkozó szakember. A Szabad Sajtó Alapítvány kuratóriumi tagjaként az Alapítvány újraindítását, digitális jelenlétét, programfejlesztését és közösségi kapcsolatainak építését segíti.</p></div></div>
       <div class="modal" id="member-3" role="dialog" aria-modal="true" aria-labelledby="member-3-title" hidden><div class="modal-panel" tabindex="-1"><button class="modal-close" type="button" aria-label="Bezárás" data-modal-close>×</button><p class="eyebrow">Kuratóriumi tag</p><h3 id="member-3-title">Kádi Csaba</h3><p class="muted">Kádi Csaba közéleti és kommunikációs területen szerzett tapasztalatot. A Szabad Sajtó Alapítvány kuratóriumi tagjaként az intézményi működés, a kapcsolatok építése és az Alapítvány programjainak előkészítése területén vesz részt a közös munkában.</p></div></div>
 
-      <section class="page-section documents">
+      <section id="biralo-bizottsag" class="page-section alt">
+        <div class="container">
+          <header class="section-header">
+            <p class="eyebrow">Bíráló Bizottság</p>
+            <h2>Bíráló Bizottság</h2>
+            <p>Az Alapítvány által meghirdetett pályázatokra érkező pályamunkákat a Kuratórium által felkért szakmai testület, a Bíráló Bizottság értékeli és rangsorolja. A Bizottság a Kuratóriumtól független testületként elbírálja a beérkezett pályamunkákat.</p>
+          </header>
+          <div class="grid four">
+            <article class="member-card jury-card"><span class="member-photo"><img src="assets/images/jury/halmai-katalin.jpg" width="400" height="400" loading="lazy" alt="Halmai Katalin portréja" /></span><span class="member-name">Halmai Katalin</span><span class="member-bio">Újságíró, a Népszava korábbi brüsszeli tudósítója, a brüsszeli Nemzetközi Sajtószövetség <span style="white-space:nowrap">(API–IPA)</span> korábbi elnöke.</span></article>
+            <article class="member-card jury-card"><span class="member-photo"><img src="assets/images/jury/horvath-gabor.jpg" width="400" height="400" loading="lazy" alt="Horváth Gábor portréja" /></span><span class="member-name">Horváth Gábor</span><span class="member-bio">Főszerkesztő-helyettes, Népszabadság és Népszava.</span></article>
+            <article class="member-card jury-card"><span class="member-photo"><img src="assets/images/jury/litresits-andras.jpg" width="400" height="400" loading="lazy" alt="Dr. Litresits András portréja" /></span><span class="member-name">Dr. Litresits András</span><span class="member-bio">Ügyvéd, a Litresits Ügyvédi Iroda vezetője.</span></article>
+            <article class="member-card jury-card"><span class="avatar" aria-hidden="true">DP</span><span class="member-name">Dr. Dömény Péter</span><span class="member-bio">Ügyvéd, az ORTT Műsorszolgáltatási Alapjának egykori igazgatója.</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="legter" class="page-section partner">
+        <div class="container cols">
+          <a class="partner-logo" href="https://legterhaz.hu/" target="_blank" rel="noopener"><img src="assets/images/legter-logo.svg" width="923" height="885" alt="LégTér logó" loading="lazy" /></a>
+          <div>
+            <p class="eyebrow">Partnerség</p>
+            <h2>Alapító partnerként a LégTérben</h2>
+            <p>A Szabad Sajtó Alapítvány a LégTér alapító partnere. Részt vettünk a ház létrehozásában és büszkék vagyunk rá, hogy ott lehetünk egy olyan közösségi tér indulásánál, amely a demokratikus közéletet és a civil közösségeket erősíti.</p>
+            <p>A LégTér civil inkubációs és fejlesztő tér Budapest szívében, a Rákóczi út 80. alatt. Három funkcióra épül: a programok megszólítanak, a stúdió láthatóvá tesz, az inkubátor megerősít. Célja erősebb civil közösségek és élő, sokszínű demokratikus közélet.</p>
+            <p>Alapítványunk a LégTérben saját stúdiót nyit.</p>
+            <div class="button-row"><a class="button button-ghost" href="https://legterhaz.hu/" target="_blank" rel="noopener">A LégTér honlapja: legterhaz.hu ↗</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dokumentumok" class="page-section documents alt">
         <div class="container">
           <header class="section-header">
             <p class="eyebrow">Dokumentumok</p>
@@ -97,20 +137,26 @@
             <p>Az Alapítvány működésének alapját az alapító okirat és annak hatályos módosításai adják. A nyilvános dokumentumok innen tölthetők le.</p>
           </header>
           <div class="grid two">
-            <article class="card"><h3>Aktuális alapító okirat</h3><p>Az Alapítvány egységes szerkezetbe foglalt alapító okirata.</p><div class="button-row"><a class="button button-ghost" href="assets/documents/alapito-okirat-2026-02-13.pdf">Alapító okirat letöltése</a></div></article>
+            <article class="card"><h3>Aktuális alapító okirat</h3><p>Az Alapítvány egységes szerkezetbe foglalt alapító okirata.</p><div class="button-row"><a class="button button-ghost" href="assets/documents/SZASAA_alapito_260213.pdf">Alapító okirat letöltése</a></div></article>
           </div>
         </div>
       </section>
     </main>
-
+    <div class="flag" aria-hidden="true"></div>
     <footer class="site-footer">
       <div class="footer-inner">
-        <div><img src="assets/images/szasalogo.png" width="400" height="400" alt="Szabad Sajtó Alapítvány logó" /><p>A szabad, sokszínű és demokratikus nyilvánosságért.</p></div>
+        <a class="flock" href="index.html" aria-label="Szabad Sajtó Alapítvány főoldal">
+          <img class="logo" src="assets/images/szasaa-script-light-400.png" width="400" height="113" alt="" />
+          <span class="sub" aria-hidden="true">Szabad Sajtó Alapítvány</span>
+          <span class="lt" aria-hidden="true"><span class="bar"></span><span class="url">szasaa.hu</span></span>
+        </a>
+        <p class="footer-mission">A szabad, sokszínű és demokratikus nyilvánosságért.</p>
         <nav aria-label="Lábléc navigáció"><a href="alapitvany.html">Az Alapítvány</a><a href="szabad-sajto-dij.html">Szabad Sajtó-díj</a><a href="palyazatok.html">Pályázatok</a><a href="index.html#kapcsolat">Kapcsolat</a><a href="adatvedelmi-tajekoztato.html">Adatvédelmi tájékoztató</a></nav>
+        <div class="lang-switch" role="group" aria-label="Nyelv / Language"><span aria-current="true">HU</span><a href="en/foundation.html" hreflang="en" lang="en">EN</a></div>
         <address><strong>Szabad Sajtó Alapítvány</strong><span>Székhely: 1119 Budapest, Mérnök utca 40. 2. ajtó</span><a href="mailto:info@szabadsajtoalapitvany.hu">info@szabadsajtoalapitvany.hu</a></address>
+        <p class="copyright">© Szabad Sajtó Alapítvány. Minden jog fenntartva.</p>
       </div>
-      <div class="copyright">© Szabad Sajtó Alapítvány. Minden jog fenntartva.</div>
     </footer>
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=20261210"></script>
   </body>
 </html>
