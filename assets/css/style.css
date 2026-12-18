@@ -372,6 +372,5 @@ body.lightbox-open{overflow:hidden}
 /* Idézet (2026-12) */
 .prose .quote{margin:2.2rem 0;padding:.2rem 0 .2rem 1.4rem;border-left:4px solid var(--red)}
 .prose .quote blockquote{margin:0}
-.prose .quote blockquote p{font-size:1.15rem;line-height:1.6;font-style:italic;margin:0 0 .8rem}
-.prose .quote figcaption{font-family:"Courier Prime",monospace;font-size:.9rem;color:var(--mute)}
-.prose .quote figcaption::before{content:"— "}
+.prose .quote blockquote p{font-size:1.15rem;line-height:1.6;font-style:italic;margin:0}
+.prose .quote .quote-source{font-style:normal}
