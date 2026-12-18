@@ -368,3 +368,10 @@ button:disabled{opacity:.6;cursor:wait}
 .lightbox-next{right:.3rem;top:50%;transform:translateY(-50%)}
 body.lightbox-open{overflow:hidden}
 @media (max-width:760px){.lightbox-figure{padding:3.5rem .5rem 1rem}.lightbox-prev,.lightbox-next{top:auto;bottom:.6rem;transform:none}}
+
+/* Idézet (2026-12) */
+.prose .quote{margin:2.2rem 0;padding:.2rem 0 .2rem 1.4rem;border-left:4px solid var(--red)}
+.prose .quote blockquote{margin:0}
+.prose .quote blockquote p{font-size:1.15rem;line-height:1.6;font-style:italic;margin:0 0 .8rem}
+.prose .quote figcaption{font-family:"Courier Prime",monospace;font-size:.9rem;color:var(--mute)}
+.prose .quote figcaption::before{content:"— "}
