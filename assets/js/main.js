@@ -184,3 +184,95 @@ document.querySelectorAll(".sub-toggle").forEach((button) => {
     item?.classList.toggle("is-open", !isOpen);
   });
 });
+
+// Videó: a YouTube-lejátszó csak kattintásra töltődik be (addig nem megy adat a YouTube-nak).
+// A YouTube a beágyazott lejátszóhoz megköveteli, hogy az oldal webcímről (http/https) fusson és
+// küldjön hivatkozó címet; helyben megnyitott fájlból (file://) ez nem teljesül, ezért ott
+// a videó új lapon nyílik meg a YouTube-on.
+document.querySelectorAll("[data-video-id]").forEach((box) => {
+  const id = box.dataset.videoId;
+  const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+  const button = box.querySelector(".video-play");
+  button?.addEventListener("click", () => {
+    if (!/^https?:$/.test(window.location.protocol)) {
+      window.open(watchUrl, "_blank", "noopener");
+      return;
+    }
+    const params = new URLSearchParams({
+      autoplay: "1",
+      rel: "0",
+      playsinline: "1",
+      origin: window.location.origin,
+    });
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params}`;
+    iframe.title = box.dataset.videoTitle || "Videó";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+    box.replaceChildren(iframe);
+  });
+});
+
+// Képnézegető: a galéria képei kattintásra nagyban nyílnak meg (lapozás nyilakkal, billentyűvel, húzással)
+(() => {
+  const galleries = document.querySelectorAll(".gallery");
+  if (!galleries.length) return;
+  const en = document.documentElement.lang === "en";
+  const t = en
+    ? { label: "Image viewer", close: "Close", prev: "Previous image", next: "Next image" }
+    : { label: "Képnézegető", close: "Bezárás", prev: "Előző kép", next: "Következő kép" };
+  const dialog = document.createElement("dialog");
+  if (typeof dialog.showModal !== "function") return; // régi böngészőben a link simán megnyitja a képet
+  dialog.className = "lightbox";
+  dialog.setAttribute("aria-label", t.label);
+  dialog.innerHTML =
+    '<figure class="lightbox-figure"><img class="lightbox-img" alt="" /><figcaption class="lightbox-caption"></figcaption></figure>' +
+    `<button type="button" class="lightbox-btn lightbox-close" aria-label="${t.close}">×</button>` +
+    `<button type="button" class="lightbox-btn lightbox-prev" aria-label="${t.prev}">‹</button>` +
+    `<button type="button" class="lightbox-btn lightbox-next" aria-label="${t.next}">›</button>`;
+  document.body.append(dialog);
+  const img = dialog.querySelector(".lightbox-img");
+  const caption = dialog.querySelector(".lightbox-caption");
+  let items = [];
+  let index = 0;
+  const show = (i) => {
+    index = (i + items.length) % items.length;
+    const link = items[index];
+    img.src = link.href;
+    img.alt = link.querySelector("img")?.alt || "";
+    caption.textContent = `${img.alt ? img.alt + " · " : ""}${index + 1} / ${items.length}`;
+  };
+  galleries.forEach((gallery) => {
+    const links = [...gallery.querySelectorAll("a.gallery-item")];
+    links.forEach((link, i) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        items = links;
+        show(i);
+        dialog.showModal();
+        document.body.classList.add("lightbox-open");
+      });
+    });
+  });
+  const close = () => dialog.close();
+  dialog.addEventListener("close", () => document.body.classList.remove("lightbox-open"));
+  dialog.querySelector(".lightbox-close").addEventListener("click", close);
+  dialog.querySelector(".lightbox-prev").addEventListener("click", () => show(index - 1));
+  dialog.querySelector(".lightbox-next").addEventListener("click", () => show(index + 1));
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target.classList.contains("lightbox-figure")) close();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  });
+  let startX = null;
+  dialog.addEventListener("touchstart", (event) => { startX = event.touches[0].clientX; }, { passive: true });
+  dialog.addEventListener("touchend", (event) => {
+    if (startX === null) return;
+    const dx = event.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+})();
